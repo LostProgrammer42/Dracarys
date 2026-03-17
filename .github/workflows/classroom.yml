@@ -1,38 +1,71 @@
-name: Autograding Tests
+name: Docs Added
+
 on:
-  - workflow_dispatch
-  - repository_dispatch
-permissions:
-  checks: write
-  actions: read
-  contents: read
+  workflow_dispatch:
+
 jobs:
-  run-autograding-tests:
+  check-submission:
     runs-on: ubuntu-latest
-    if: github.actor != 'github-classroom[bot]'
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      # This is where you place your autograding tests
-      # For more information on this runner, see the documentation at: https://github.com/classroom-resources/autograding-io-grader
-      #
-      # For example, you could run a test suite like this:
-      # - name: Run tests
-      #   uses: classroom-resources/autograding-io-grader@v1
-      #     with:
-      #       test-name: Addition Test
-      #       id: addition-test
-      #       command: "./bin/add.sh"
-      #       input: 1 2
-      #       expected-output: 3
-      #       comparison-method: exact
-      #       timeout: 10
-    - name: Autograding Reporter
-      uses: classroom-resources/autograding-grading-reporter@v1
-      # For more information on this runner, see the documentation at https://github.com/classroom-resources/autograding-grading-reporter
-      # To output the results of the tests, you can use the
-      # autograding-grading-reporter action like this:
-      # env:
-      # ADDITION-TEST_RESULTS: "${{ steps.addition - test.outputs.result }}"
-      #     with:
-      #         runners: addition-test
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Check for required top-level folders and files
+        run: |
+          echo "📁 Checking for required folders and files..."
+
+          REQUIRED_FOLDERS=("src" "pcb" "3d_models" "others" "reports")
+          MISSING=0
+
+          for folder in "${REQUIRED_FOLDERS[@]}"; do
+            if [ ! -d "$folder" ]; then
+              echo "❌ Missing required folder: $folder"
+              MISSING=1
+            else
+              echo "✅ Found folder: $folder"
+            fi
+          done
+
+          if [ ! -f "bom.xls" ]; then
+            echo "❌ Missing required file: bom.xls"
+            MISSING=1
+          else
+            echo "✅ Found file: bom.xls"
+          fi
+
+          if [ ! -f "README.md" ]; then
+            echo "❌ Missing top-level README.md"
+            MISSING=1
+          else
+            echo "✅ Found top-level README.md"
+          fi
+
+          if [ $MISSING -eq 1 ]; then
+            echo "❌ One or more required folders/files are missing."
+            exit 1
+          fi
+
+      - name: Check for README.md in subfolders (except /reports)
+        run: |
+          echo "📄 Checking README.md presence in subfolders..."
+
+          CHECK_DIRS=("src" "pcb" "3d_models" "others")
+          MISSING=0
+
+          for folder in "${CHECK_DIRS[@]}"; do
+            echo "🔍 Checking $folder/"
+            for sub in "$folder"/*/; do
+              [ -d "$sub" ] || continue
+              if [ ! -f "${sub}README.md" ]; then
+                echo "❌ Missing README.md in $sub"
+                MISSING=1
+              else
+                echo "✅ Found README.md in $sub"
+              fi
+            done
+          done
+
+          if [ "$MISSING" == "1" ]; then
+            echo "❌ README.md missing in one or more subfolders."
+            exit 1
+          fi
