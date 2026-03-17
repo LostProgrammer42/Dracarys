@@ -2,6 +2,7 @@ name: Docs Added
 
 on:
   workflow_dispatch:
+  repository_dispatch:
 
 jobs:
   check-submission:
