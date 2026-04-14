@@ -8,7 +8,7 @@ This folder contains the real-time simulation and hardware-in-the-loop controlle
 
 | File | Description |
 |------|-------------|
-| `laptop_controller.py` | Main controller script: runs the control loop, allocator, physics simulation, network I/O, and live matplotlib dashboard |
+| `source_code\laptop_controller.py` | Main controller script: runs the control loop, allocator, physics simulation, network I/O, and live matplotlib dashboard |
 | `simulation_video.mov` | Screen recording of the simulation running in real time, demonstrating stable hover, altitude tracking, lateral manoeuvring, and quad ↔ linear morphing transitions |
 
 ## What the Simulation Does
