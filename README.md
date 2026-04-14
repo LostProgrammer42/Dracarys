@@ -115,14 +115,12 @@ This folder serves as the central archive for testing data, photographs, and the
 
 ## Future Work
 
-See `REFLECTIONS.md` for a detailed, technically grounded discussion of planned future extensions and incomplete deliverables.
+See `/others/problems, reflections, future work` for a detailed, technically grounded discussion of planned future extensions and incomplete deliverables.
 
 A summary of the key directions:
 
 - **Complete PID tuning for stable free flight** — the most immediate next step
 - **Extend to four links** — the original design goal; the control algorithm already supports arbitrary link counts
-- **Replace ultrasonic altitude sensor** — HC-SR04 is noisy on a tilting platform; BMP390 or VL53L1X are concrete replacements
-- **Move computation on-board** — replace the laptop + WiFi architecture with a Raspberry Pi 5 or Jetson Nano
 - **Structural hardening** — propeller guards and improved wire routing for reliable extended testing
 
 ---
