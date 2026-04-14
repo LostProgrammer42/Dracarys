@@ -9,7 +9,7 @@ This directory contains all source code for the **DRACARYS 2-link morphing drone
 | Subfolder | Platform | Language | Role |
 |-----------|----------|----------|------|
 | [`ESP32S3/`](./ESP32S3/) | ESP32-S3 microcontroller | MicroPython | Per-link firmware — drives motors, servos, reads IMU and ultrasonic, serves telemetry over WiFi |
-| [`laptop_controller/`](./laptop_controller/) | Laptop / PC (Linux, Windows, macOS) | Python 3 | Master controller — wrench allocation, cascaded PID, WiFi communication, live dashboard |
+| [`Laptop_Controller/`](./Laptop_Controller/) | Laptop / PC (Linux, Windows, macOS) | Python 3 | Master controller — wrench allocation, cascaded PID, WiFi communication, live dashboard |
 
 ---
 
@@ -204,7 +204,7 @@ All three devices (laptop + both ESP32 boards) must be on the **same WiFi networ
 
 **Step 6.2 — Update IP addresses in the controller script**
 
-Open `laptop_controller/controller_code.py` and update:
+Open `Laptop_Controller/controller_code.py` and update:
 
 ```python
 PICO_IPS = {
@@ -286,7 +286,7 @@ See [`ESP32S3/README.md`](./ESP32S3/README.md) for full pin assignments, wiring 
 
 ---
 
-### `laptop_controller/`
+### `Laptop_Controller/`
 
 **Target platform:** Laptop or PC running Python 3.8+ (Linux, Windows, macOS)
 **Language:** Python 3
@@ -300,7 +300,7 @@ Contains `controller_code.py`, the master controller for the full 2-link drone s
 
 Key physical parameters: 2.2 kg total mass, 0.45 m link length, 100 Hz loop rate, ±8 N lateral force range, 40° gimbal auto-abort threshold.
 
-See [`laptop_controller/README.md`](./laptop_controller/README.md) for a full explanation of the physics, PID architecture, dashboard panels, and controller parameters.
+See [`Laptop_Controller/README.md`](./Laptop_Controller/README.md) for a full explanation of the physics, PID architecture, dashboard panels, and controller parameters.
 
 ---
 
