@@ -42,67 +42,62 @@ Unlike conventional fixed-geometry drones, this platform can adapt its physical 
 
 ## Repository Structure
 
-The repository is organised into five main areas: source code, PCB design, mechanical models, reports, and supporting media. A `REFLECTIONS.md` at the root covers learnings and future work, and `bom.xlsx` contains the complete Bill of Materials with component names, suppliers, quantities, and unit costs.
+The repository is organized into five main functional areas: source code, PCB design, mechanical models, milestone reports, and supporting documentation.
+
+---
 
 ### `/src` — Source Code
+This folder contains all software written for the project, split into two subfolders for the embedded and control layers.
 
-This folder contains all software written for the project, split into two subfolders.
-
-#### `/src/ESP32` — Embedded Firmware
-
-Contains three versions of the MicroPython firmware that ran on each link's ESP32-S3, representing the evolution of the communication architecture across the course. A `README.md` inside this folder documents the platform details, pin assignments, wiring diagram, and step-by-step flashing instructions.
-
-- **`ESP32_Final_Code.py`** — v1: single-core TCP. The original firmware; sensor reads and network communication ran sequentially on one core, resulting in an effective control loop rate of ~5 Hz.
-- **`ESP_Code_Faster_TCP.py`** — v2: dual-core TCP. Sensor reads were moved to Core-1 and networking to Core-0, improving responsiveness while still using TCP.
-- **`ESP_Code_Faster_UDP.py`** — v3: dual-core UDP. Replaced TCP with UDP, eliminating connection-state overhead and achieving the target ~50 Hz control loop. This is the version used in all flight tests.
+#### `/src/ESP32S3` — Embedded Firmware
+Contains the MicroPython firmware for the link-level ESP32-S3 modules.
+* **`ESP32_Test.py`** — Initial hardware validation script.
+* **`ESP_Code_Faster_TCP.py`** — Dual-core implementation using TCP communication.
+* **`ESP_Code_Faster_UDP.py`** — Optimized dual-core version using UDP for low-latency control (used in flight tests).
+* **`README.md`** — Documents pinouts, wiring, and flashing instructions.
 
 #### `/src/Laptop_Controller` — Flight Controller
-
-Contains the laptop-side Python master controller. A `README.md` inside documents the full control algorithm (cascaded PID, SO(3) error formulation, wrench matrix allocation), all tunable parameters, the UI controls, and instructions for running the script.
-
-- **`controller_code.py`** — The main controller script, most recent version used during flight testing.
+Contains the master Python controller that runs on the ground station.
+* **`controller_code.py`** — The primary control script.
+* **`README.md`** — Documents the control architecture, including cascaded PID, $SO(3)$ error formulation, and wrench matrix allocation.
 
 ---
 
 ### `/pcb` — PCB Design
-
-Contains KiCad design files for the custom link boards, under `/pcb/PCB1`. Each link carries an ESP32-S3, a BNO055 IMU, ESC signal connectors, servo headers, and a 5V power regulation circuit. The folder contains:
-
-- **`design.kicad_pcb`** — Full board layout, including component placement (with IMU located away from the ESP32 antenna keep-out zone), power planes, and connector footprints.
-- **`schematic.sch`** — Circuit schematic for the link board.
-- **`/pictures`** — Layer screenshots (copper, silkscreen, drill plan) and photographs of the fabricated and assembled boards.
+Contains the KiCad project files and manufacturing exports for the custom "Dracarys" link boards.
+* **`/Dracarys_PCB`** — The core KiCad project directory (layout and schematics).
+* **`/KICAD_Libraries`** — Custom component footprints and symbols.
+* **`/extras`** — High-resolution renders including **`PCB_3D_View.png`**, **`PCB_BCu.png`** (Bottom Copper), and **`PCB_FCu_BW.png`** (Front Copper).
+* **`README.md`** — Technical specs for the board.
 
 ---
 
 ### `/3d_models` — Mechanical Components
-
-Contains STL files for all 3D-printed parts used in the build. All parts were printed in PLA on lab printers.
-
-- **`/gimbal_mount`** — The tilting mount that holds the dual-motor assembly on each link and interfaces with the gimbal servo shaft.
-- **`/joint_connector`** — The inter-link joint housing, which accommodates the servo driving shape transformation between adjacent links.
-- **`/landing_leg`** — Legs attached to the outermost links to provide ground stability during takeoff and landing.
-- **`/end_ring`** — End caps at the extremities of each link, providing structural closure and a routing path for motor and ESC wires.
+Organized by functional assembly, containing CAD files and visualization renders.
+* **`/Gimbal`** — Subfolders for the `Gear_Mount`, `Battery_Mount`, `Body`, and `Motor_Mount`. Includes the full **`Gimbal_Assembly.step`**.
+* **`/Joint`** — Components for the inter-link shape-transformation mechanism, including gears and servo mounts.
+* **`/Landing_Leg`** — Structural parts for takeoff/landing stability.
 
 ---
 
-### `/reports` — Milestone Reports and Presentations
-
-Contains the formal deliverables submitted across the course.
-
-- **`milestone_1.pdf`** — System design, component selection, and initial BOM.
-- **`milestone_2.pdf`** — Hardware build status, PCB design, and firmware v1.
-- **`milestone_3.pdf`** — Control algorithm implementation and flight test results.
-- **`final_presentation.pdf`** — Full project summary presented at the end of the course.
+### `/reports` — Milestone Documentation
+Contains the formal PDF deliverables submitted throughout the development cycle.
+* **`S-01-TUE-02-M0.pdf`** through **`S-01-TUE-02-M4.pdf`** — These cover the progression from initial design and BOM to the final flight performance and project reflections.
 
 ---
 
-### `/others` — Wiring Diagrams and Photographs
+### `/others` — Documentation & Build Media
+This folder serves as the central archive for testing data, photographs, and the user manual.
 
-Contains supporting documentation and build media. A `README.md` inside serves as an index.
+#### Subdirectories:
+* **`/PCB Simulation`** & **`/PCB Testing`** — Validation logs for the custom electronics.
+* **`/problems, reflections, future work`** — Internal notes on technical challenges and future iterations.
+* **`/simulation`** — Dynamic and kinematic modeling data.
 
-- **`wiring_diagram.pdf`** — Full system wiring covering power distribution, ESC connections, servo wiring, and IMU and ESP32 interconnects for each link.
-- **`/photos`** — Prototype photographs across all build stages: the initial perfboard version, the PCB version, test rig setups (roll rig, two-rod rig, one-rod rig), and flight test sessions.
-
+#### Key Files:
+* **`User_Manual.pdf`** — The complete guide for system operation.
+* **Build Photographs** — Includes **`PCB_Soldering.jpeg`**, **`PCB_Zoomed.jpeg`**, and **`Assembly_four_links.jpeg`** documenting the hardware evolution.
+* **`README.md`** — A detailed index for all supporting files.
 ---
 
 ## Project Status Summary
